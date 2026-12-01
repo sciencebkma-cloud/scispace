@@ -1,0 +1,1189 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ภารกิจกลับสู่โลก — มุมมองนักบินอวกาศ POV และกล้องภายนอกยาน</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; user-select: none; }
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+            font-family: 'Prompt', 'Inter', sans-serif;
+            background: #020617;
+            color: #f8fafc;
+        }
+
+        /* กรอบสไลด์ 16:9 พอดีหน้าจอ */
+        .ppt-frame {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background: radial-gradient(circle at 50% 45%, #0f172a 0%, #020617 100%);
+        }
+
+        /* เอฟเฟกต์สั่นสะเทือนตามความรุนแรงของชั้นบรรยากาศ */
+        @keyframes shakeLight {
+            0%, 100% { transform: translate(0, 0); }
+            25% { transform: translate(-1.5px, 1px); }
+            50% { transform: translate(1.5px, -1px); }
+            75% { transform: translate(-1px, -1.5px); }
+        }
+        @keyframes shakeHeavy {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            20% { transform: translate(-4px, 3px) rotate(-0.5deg); }
+            40% { transform: translate(4px, -3px) rotate(0.5deg); }
+            60% { transform: translate(-3px, -2px) rotate(-0.4deg); }
+            80% { transform: translate(3px, 3px) rotate(0.4deg); }
+        }
+        .shake-light { animation: shakeLight 0.14s infinite; }
+        .shake-heavy { animation: shakeHeavy 0.09s infinite; }
+
+        /* ขอบจอเรืองแสงสีแดงตามจังหวะหัวใจเต้น */
+        @keyframes heartbeatVignette {
+            0% { box-shadow: inset 0 0 25px rgba(239, 68, 68, 0.12); }
+            18% { box-shadow: inset 0 0 75px rgba(239, 68, 68, 0.52); }
+            35% { box-shadow: inset 0 0 35px rgba(239, 68, 68, 0.22); }
+            50% { box-shadow: inset 0 0 65px rgba(239, 68, 68, 0.44); }
+            100% { box-shadow: inset 0 0 25px rgba(239, 68, 68, 0.12); }
+        }
+        .pulse-vignette {
+            animation: heartbeatVignette var(--beat-duration, 0.85s) infinite;
+        }
+
+        /* แอนิเมชันลอยตัวของแคปซูล */
+        @keyframes floatSpace {
+            0%, 100% { transform: translateY(0px) rotate(-2deg); }
+            50% { transform: translateY(-9px) rotate(2deg); }
+        }
+        .float-capsule { animation: floatSpace 3.8s ease-in-out infinite; }
+
+        /* แอนิเมชันเปลวพลาสมา */
+        @keyframes plasmaPulse {
+            0%, 100% { opacity: 0.85; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.06); }
+        }
+        .plasma-glow { animation: plasmaPulse 0.32s ease-in-out infinite; }
+
+        /* แสงกระพริบปุ่มบนแผงควบคุมห้องนักบิน */
+        @keyframes cockpitBlink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.35; }
+        }
+        .blink-slow { animation: cockpitBlink 2.2s infinite; }
+        .blink-fast { animation: cockpitBlink 0.65s infinite; }
+
+        /* สไตล์แผงกระจกเข้มโปร่งแสง */
+        .hud-panel {
+            background: rgba(15, 23, 42, 0.82);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(56, 189, 248, 0.28);
+        }
+
+        /* ปุ่มกดตอบสนอง */
+        .btn-press { transition: all 0.15s ease; }
+        .btn-press:active { transform: scale(0.96); }
+    </style>
+</head>
+<body>
+<div class="ppt-frame">
+
+    <!-- แถบหัวสไลด์ด้านบน (Top Header Bar - Compact) -->
+    <header class="h-12 px-3 sm:px-5 bg-slate-950/90 border-b border-sky-500/25 flex items-center justify-between gap-2 shrink-0 z-30">
+        <div class="flex items-center gap-2.5 min-w-0">
+            <span class="w-7 h-7 rounded-lg bg-gradient-to-br from-sky-500 to-indigo-600 flex items-center justify-center text-sm shadow">🚀</span>
+            <h1 class="text-xs sm:text-sm md:text-base font-bold text-white truncate">
+                ภารกิจกลับสู่โลก <span class="text-sky-400 font-medium hidden sm:inline">| มุมมองนักบินอวกาศ POV & กล้องภายนอกยาน</span>
+            </h1>
+            <span id="stage-badge" class="px-2 py-0.5 rounded-full text-[10px] sm:text-xs font-semibold bg-sky-500/20 text-sky-300 border border-sky-400/40 shrink-0">
+                ด่านที่ 1/5: วงโคจรอวกาศ
+            </span>
+        </div>
+
+        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+            <!-- สวิตช์สลับรูปแบบมุมมอง (แบ่งครึ่ง / POV / ภายนอก) -->
+            <div class="bg-slate-900 p-0.5 rounded-lg border border-slate-700 flex items-center text-[10px] sm:text-xs font-semibold">
+                <button id="layout-split" onclick="setLayout('split')" class="px-2 py-1 rounded-md bg-sky-600 text-white shadow">แบ่งครึ่ง</button>
+                <button id="layout-pov" onclick="setLayout('pov')" class="px-2 py-1 rounded-md text-slate-300 hover:text-white">POV</button>
+                <button id="layout-ext" onclick="setLayout('ext')" class="px-2 py-1 rounded-md text-slate-300 hover:text-white">ภายนอก</button>
+            </div>
+
+            <!-- สวิตช์ระดับชั้นเรียน ป.3–ป.5 / ม.1–ม.3 -->
+            <div class="bg-slate-900 p-0.5 rounded-lg border border-slate-700 flex items-center text-[10px] sm:text-xs font-semibold">
+                <button id="grade-elem" onclick="setGrade('elem')" class="px-2 py-1 rounded-md bg-amber-500 text-slate-950 font-bold">ป.3–ป.5</button>
+                <button id="grade-mid" onclick="setGrade('mid')" class="px-2 py-1 rounded-md text-slate-300 hover:text-white">ม.1–ม.3</button>
+            </div>
+
+            <!-- ปุ่มเสียงหัวใจ + เอฟเฟกต์ -->
+            <button id="btn-audio" onclick="toggleAudio()" class="btn-press px-2.5 py-1 rounded-lg text-[10px] sm:text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 flex items-center gap-1">
+                <span id="audio-icon">🔊</span>
+                <span class="hidden md:inline" id="audio-label">เสียงหัวใจ: เปิด</span>
+            </button>
+
+            <!-- ปุ่มเสียงบรรยายไทย -->
+            <button id="btn-tts" onclick="toggleTTS()" class="btn-press px-2.5 py-1 rounded-lg text-[10px] sm:text-xs font-bold bg-sky-500/20 text-sky-300 border border-sky-400/40 flex items-center gap-1">
+                <span id="tts-icon">🗣️</span>
+                <span class="hidden md:inline" id="tts-label">บรรยาย: ปิด</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- พื้นที่เนื้อหาหลักแบบสไลด์ 16:9 (แบ่งเวทีภาพซ้าย + แผงข้อมูลขวา พอดีใน 1 หน้าจอ) -->
+    <main class="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-2.5 p-2.5 sm:p-3 overflow-hidden min-h-0">
+
+        <!-- ฝั่งซ้าย (8 คอลัมน์): เวทีภาพ Split-Screen (มุมมองนักบิน POV + กล้องภายนอกยาน) -->
+        <section id="stage-wrapper" class="lg:col-span-8 relative rounded-2xl overflow-hidden border border-sky-500/35 bg-slate-950 shadow-2xl flex flex-col min-h-0">
+
+            <!-- แถบมาตรวัด HUD ด้านบนของจอภาพ -->
+            <div class="relative z-20 px-3 py-1.5 bg-slate-950/80 border-b border-white/10 flex flex-wrap items-center justify-between gap-1.5 text-[10px] sm:text-xs">
+                <div class="flex items-center gap-2 sm:gap-3 font-semibold">
+                    <span class="text-slate-300">ความสูง: <strong id="hud-alt" class="text-sky-400">400 กม.</strong></span>
+                    <span class="text-slate-300">ความเร็ว: <strong id="hud-speed" class="text-cyan-300">28,000 กม./ชม.</strong></span>
+                    <span class="text-slate-300">ความร้อน: <strong id="hud-temp" class="text-orange-400">-120 °C</strong></span>
+                    <span class="text-slate-300">แรง G: <strong id="hud-g" class="text-amber-300">0 G</strong></span>
+                </div>
+                <span id="hud-comms" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/40">
+                    📡 สัญญาณวิทยุปกติ
+                </span>
+            </div>
+
+            <!-- พื้นที่แบ่งครึ่ง (Split-Screen Container) -->
+            <div id="split-grid" class="relative flex-1 grid grid-cols-1 md:grid-cols-2 min-h-0 overflow-hidden">
+
+                <!-- ซีกที่ 1: มุมมองนักบินอวกาศจากในห้องนักบิน (Cockpit First-Person POV) -->
+                <div id="pane-pov" class="relative w-full h-full overflow-hidden border-b md:border-b-0 md:border-r border-sky-400/40">
+                    <!-- Canvas พื้นหลังนอกกระจกหน้าต่างห้องนักบิน (เปลี่ยนตาม 5 สถานการณ์) -->
+                    <canvas id="pov-bg-canvas" class="absolute inset-0 w-full h-full block"></canvas>
+
+                    <!-- เอฟเฟกต์ขอบจอเต้นตามชีพจร (Heartbeat Vignette) -->
+                    <div id="pov-vignette" class="absolute inset-0 pointer-events-none pulse-vignette z-10" style="--beat-duration: 0.83s;"></div>
+
+                    <!-- โครงสร้างห้องนักบิน 3D POV (แผงสวิตช์ด้านบน, เสาหน้าต่าง, คอนโซลหน้าปัด, คันบังคับ) -->
+                    <svg viewBox="0 0 800 560" preserveAspectRatio="none" class="absolute inset-0 w-full h-full z-10 pointer-events-none">
+                        <defs>
+                            <linearGradient id="cockpitMetal" x1="0%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" stop-color="#1e293b" />
+                                <stop offset="50%" stop-color="#0f172a" />
+                                <stop offset="100%" stop-color="#020617" />
+                            </linearGradient>
+                            <linearGradient id="dashGlow" x1="0%" y1="0%" x2="100%" y2="0%">
+                                <stop offset="0%" stop-color="#0284c7" stop-opacity="0.25" />
+                                <stop offset="50%" stop-color="#f97316" stop-opacity="0.3" />
+                                <stop offset="100%" stop-color="#0284c7" stop-opacity="0.25" />
+                            </linearGradient>
+                        </defs>
+
+                        <!-- โครงหลังคาและแผงสวิตช์เหนือศีรษะ (Overhead Switch Panel) -->
+                        <polygon points="0,0 800,0 680,125 120,125" fill="url(#cockpitMetal)" stroke="#334155" stroke-width="2" />
+                        <polygon points="235,0 565,0 515,112 285,112" fill="#090d16" stroke="#475569" stroke-width="2" />
+                        <!-- ปุ่มไฟสวิตช์เรืองแสงสีส้ม-ฟ้าด้านบน -->
+                        <g fill="#fb923c" class="blink-slow">
+                            <rect x="305" y="14" width="18" height="9" rx="2" />
+                            <rect x="335" y="14" width="18" height="9" rx="2" />
+                            <rect x="365" y="14" width="18" height="9" rx="2" />
+                            <rect x="415" y="14" width="18" height="9" rx="2" />
+                            <rect x="445" y="14" width="18" height="9" rx="2" />
+                            <rect x="475" y="14" width="18" height="9" rx="2" />
+                            <rect x="315" y="34" width="22" height="10" rx="2" fill="#38bdf8" />
+                            <rect x="352" y="34" width="22" height="10" rx="2" />
+                            <rect x="389" y="34" width="22" height="10" rx="2" fill="#22c55e" />
+                            <rect x="426" y="34" width="22" height="10" rx="2" />
+                            <rect x="463" y="34" width="22" height="10" rx="2" fill="#38bdf8" />
+                            <rect x="328" y="56" width="16" height="9" rx="2" />
+                            <rect x="362" y="56" width="16" height="9" rx="2" fill="#facc15" />
+                            <rect x="392" y="56" width="16" height="9" rx="2" />
+                            <rect x="422" y="56" width="16" height="9" rx="2" fill="#facc15" />
+                            <rect x="456" y="56" width="16" height="9" rx="2" />
+                            <rect x="340" y="78" width="24" height="8" rx="2" fill="#38bdf8" />
+                            <rect x="388" y="78" width="24" height="8" rx="2" fill="#fb923c" />
+                            <rect x="436" y="78" width="24" height="8" rx="2" fill="#38bdf8" />
+                        </g>
+
+                        <!-- เสาโครงสร้างกระจกหน้าต่างห้องนักบิน (4 บานหลักเหมือนภาพตัวอย่าง) -->
+                        <polygon points="0,0 135,120 175,345 0,395" fill="none" />
+                        <polygon points="118,118 145,118 190,342 162,348" fill="#0f172a" stroke="#334155" stroke-width="2" />
+                        <polygon points="388,112 412,112 414,335 386,335" fill="#0f172a" stroke="#334155" stroke-width="2" />
+                        <polygon points="655,118 682,118 638,348 610,342" fill="#0f172a" stroke="#334155" stroke-width="2" />
+
+                        <!-- แผงคอนโซลหน้าปัดหลักด้านล่าง -->
+                        <polygon points="0,390 165,340 400,328 635,340 800,390 800,560 0,560" fill="url(#cockpitMetal)" stroke="#475569" stroke-width="2.5" />
+                        <polygon points="175,355 625,355 665,560 135,560" fill="#060b14" stroke="#1e293b" stroke-width="2" />
+                        <rect x="215" y="344" width="370" height="22" rx="4" fill="#1e293b" stroke="#475569" />
+
+                        <!-- หน้าจอดิจิทัลบนแผงคอนโซล (Attitude, Radar, Telemetry) -->
+                        <!-- จอซ้าย: Artificial Horizon -->
+                        <rect x="215" y="382" width="76" height="68" rx="6" fill="#020617" stroke="#38bdf8" stroke-width="2" />
+                        <rect x="221" y="388" width="64" height="28" fill="#0284c7" />
+                        <rect x="221" y="416" width="64" height="28" fill="#c2410c" />
+                        <line x1="221" y1="416" x2="285" y2="416" stroke="#ffffff" stroke-width="2" />
+
+                        <!-- จอกลาง: เรดาร์เส้นทางกลับโลก -->
+                        <rect x="355" y="380" width="90" height="74" rx="6" fill="#020617" stroke="#22c55e" stroke-width="2" />
+                        <circle cx="400" cy="422" r="26" fill="none" stroke="#22c55e" stroke-width="1" stroke-dasharray="3 3" />
+                        <circle cx="400" cy="422" r="14" fill="none" stroke="#22c55e" stroke-width="1" />
+                        <path d="M400,422 L418,402" stroke="#4ade80" stroke-width="2" />
+                        <circle cx="400" cy="422" r="3" fill="#facc15" />
+
+                        <!-- จอขวา: สถานะเกราะกันความร้อนและร่มชูชีพ -->
+                        <rect x="509" y="382" width="76" height="68" rx="6" fill="#020617" stroke="#f97316" stroke-width="2" />
+                        <rect x="518" y="394" width="58" height="8" rx="2" fill="#38bdf8" />
+                        <rect x="518" y="409" width="44" height="8" rx="2" fill="#22c55e" />
+                        <rect x="518" y="424" width="52" height="8" rx="2" fill="#f97316" class="blink-fast" />
+
+                        <!-- แผงคอนโซลกลางด้านล่าง (Center Pedestal) -->
+                        <polygon points="315,468 485,468 505,560 295,560" fill="#0f172a" stroke="#334155" stroke-width="2" />
+                        <rect x="335" y="482" width="55" height="36" rx="4" fill="#020617" stroke="#0ea5e9" />
+                        <rect x="410" y="482" width="55" height="36" rx="4" fill="#020617" stroke="#f59e0b" />
+                        <!-- ปุ่มไฟสวิตช์เรืองแสงคอนโซลล่าง -->
+                        <g fill="#fb923c" opacity="0.85">
+                            <circle cx="345" cy="535" r="4" /><circle cx="365" cy="535" r="4" /><circle cx="385" cy="535" r="4" />
+                            <circle cx="415" cy="535" r="4" /><circle cx="435" cy="535" r="4" /><circle cx="455" cy="535" r="4" />
+                        </g>
+
+                        <!-- คันบังคับนักบินซ้ายและขวา (Control Yokes) -->
+                        <g stroke="#334155" stroke-width="3" fill="#1e293b">
+                            <path d="M165,455 C165,425 255,425 255,455 L248,495 L230,495 L232,462 L188,462 L190,495 L172,495 Z" />
+                            <rect x="198" y="462" width="24" height="98" fill="#0f172a" />
+                            <path d="M545,455 C545,425 635,425 635,455 L628,495 L610,495 L612,462 L568,462 L570,495 L552,495 Z" />
+                            <rect x="578" y="462" width="24" height="98" fill="#0f172a" />
+                        </g>
+                    </svg>
+
+                    <!-- ป้ายกำกับมุมมอง POV -->
+                    <div class="absolute top-2.5 left-2.5 z-20 px-2.5 py-1 rounded-lg bg-slate-950/85 border border-sky-400/40 text-[10px] sm:text-xs font-bold text-sky-300 flex items-center gap-1.5">
+                        <span>👨‍🚀</span>
+                        <span>มุมมองนักบินอวกาศ (COCKPIT POV)</span>
+                    </div>
+
+                    <!-- จุดกดสำรวจแบบอินเทอร์แอ็กทีฟในห้องนักบิน -->
+                    <button onclick="focusTopic('gforce')" class="btn-press absolute bottom-3 left-3 z-20 px-2.5 py-1 rounded-full bg-amber-500/90 hover:bg-amber-400 text-slate-950 text-[10px] sm:text-xs font-bold shadow-lg flex items-center gap-1">
+                        <span>⚡</span> <span>ผลของแรง G ต่อร่างกาย</span>
+                    </button>
+                </div>
+
+                <!-- ซีกที่ 2: มุมมองกล้องภายนอกยาน (External Camera View) -->
+                <div id="pane-ext" class="relative w-full h-full overflow-hidden bg-slate-900">
+                    <!-- Canvas พื้นหลังมุมมองภายนอกยาน -->
+                    <canvas id="ext-bg-canvas" class="absolute inset-0 w-full h-full block"></canvas>
+
+                    <!-- ป้ายกำกับกล้องภายนอก -->
+                    <div class="absolute top-2.5 left-2.5 z-20 px-2.5 py-1 rounded-lg bg-slate-950/85 border border-orange-400/40 text-[10px] sm:text-xs font-bold text-orange-300 flex items-center gap-1.5">
+                        <span class="w-2 h-2 rounded-full bg-red-500 animate-ping"></span>
+                        <span>กล้องติดตามภายนอกยาน (EXTERNAL CAM)</span>
+                    </div>
+
+                    <!-- ปุ่มสลับโหมดมองทะลุเห็นนักบินในแคปซูล -->
+                    <button id="btn-xray" onclick="toggleXray()" class="btn-press absolute top-2.5 right-2.5 z-20 px-2.5 py-1 rounded-lg bg-slate-950/85 hover:bg-slate-800 border border-cyan-400/50 text-[10px] sm:text-xs font-bold text-cyan-300">
+                        👁️ มองทะลุยาน: <span id="xray-state">ปิด</span>
+                    </button>
+
+                    <!-- กราฟิก SVG แคปซูลอวกาศภายนอก -->
+                    <div class="relative z-10 w-full h-full flex items-center justify-center p-4">
+                        <div id="ext-capsule-box" class="relative w-[220px] sm:w-[260px] h-[220px] sm:h-[260px] float-capsule flex items-center justify-center">
+                            <svg viewBox="0 0 360 320" class="w-full h-full overflow-visible drop-shadow-2xl">
+                                <defs>
+                                    <linearGradient id="extHull" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" stop-color="#ffffff" />
+                                        <stop offset="60%" stop-color="#e0f2fe" />
+                                        <stop offset="100%" stop-color="#93c5fd" />
+                                    </linearGradient>
+                                    <radialGradient id="extPlasma" cx="50%" cy="68%" r="58%">
+                                        <stop offset="0%" stop-color="#fef08a" stop-opacity="0.98" />
+                                        <stop offset="40%" stop-color="#fb923c" stop-opacity="0.88" />
+                                        <stop offset="78%" stop-color="#ea580c" stop-opacity="0.5" />
+                                        <stop offset="100%" stop-color="#ea580c" stop-opacity="0" />
+                                    </radialGradient>
+                                </defs>
+
+                                <!-- ร่มชูชีพ (แสดงในด่าน 4 และ 5) -->
+                                <g id="ext-chute" class="hidden">
+                                    <line x1="180" y1="78" x2="105" y2="-5" stroke="#ffffff" stroke-width="2" />
+                                    <line x1="180" y1="78" x2="180" y2="-12" stroke="#ffffff" stroke-width="2" />
+                                    <line x1="180" y1="78" x2="255" y2="-5" stroke="#ffffff" stroke-width="2" />
+                                    <path d="M85,0 Q180,-85 275,0 Q228,-18 180,0 Q132,-18 85,0 Z" fill="#f97316" stroke="#ffffff" stroke-width="2.5" />
+                                </g>
+
+                                <!-- เปลวไฟพลาสมาห่อหุ้มฐานยาน (แสดงในด่าน 2 และ 3) -->
+                                <g id="ext-plasma-fx" class="hidden plasma-glow">
+                                    <ellipse cx="180" cy="215" rx="135" ry="68" fill="url(#extPlasma)" />
+                                    <path d="M58,185 Q180,275 302,185 Q275,245 180,256 Q85,245 58,185 Z" fill="#f97316" opacity="0.65" />
+                                </g>
+
+                                <!-- ตัวถังแคปซูล -->
+                                <path d="M132,75 C132,54 228,54 228,75 L264,185 C268,198 258,208 242,208 L118,208 C102,208 92,198 96,185 Z"
+                                      fill="url(#extHull)" stroke="#0284c7" stroke-width="3" />
+                                <path d="M102,165 Q180,178 258,165 L262,176 Q180,189 98,176 Z" fill="#0284c7" />
+
+                                <!-- หน้าต่างกระจกปกติ -->
+                                <g id="ext-win-normal">
+                                    <ellipse cx="180" cy="122" rx="44" ry="28" fill="#0f172a" stroke="#475569" stroke-width="4" />
+                                    <circle cx="180" cy="116" r="10" fill="#ffffff" />
+                                    <ellipse cx="180" cy="116" rx="7" ry="5.5" fill="#0284c7" />
+                                    <rect x="167" y="126" width="26" height="16" rx="6" fill="#f97316" />
+                                </g>
+
+                                <!-- โหมดมองทะลุเห็นนักบิน 2 คนนั่งรัดเข็มขัดรับแรง G -->
+                                <g id="ext-win-xray" class="hidden">
+                                    <path d="M122,90 C122,76 238,76 238,90 L245,186 C245,193 238,196 228,196 L132,196 C122,196 115,193 115,186 Z"
+                                          fill="#0f172a" stroke="#38bdf8" stroke-width="3" />
+                                    <!-- นักบินซ้าย -->
+                                    <g transform="translate(154, 134)">
+                                        <rect x="-11" y="-6" width="22" height="28" rx="7" fill="#f97316" />
+                                        <line x1="-7" y1="-4" x2="5" y2="14" stroke="#facc15" stroke-width="2" />
+                                        <line x1="7" y1="-4" x2="-5" y2="14" stroke="#facc15" stroke-width="2" />
+                                        <circle cx="0" cy="-18" r="11" fill="#ffffff" />
+                                        <ellipse cx="0" cy="-18" rx="7.5" ry="6" fill="#0ea5e9" />
+                                    </g>
+                                    <!-- นักบินขวา -->
+                                    <g transform="translate(206, 134)">
+                                        <rect x="-11" y="-6" width="22" height="28" rx="7" fill="#f97316" />
+                                        <line x1="-7" y1="-4" x2="5" y2="14" stroke="#facc15" stroke-width="2" />
+                                        <line x1="7" y1="-4" x2="-5" y2="14" stroke="#facc15" stroke-width="2" />
+                                        <circle cx="0" cy="-18" r="11" fill="#ffffff" />
+                                        <ellipse cx="0" cy="-18" rx="7.5" ry="6" fill="#0ea5e9" />
+                                    </g>
+                                </g>
+
+                                <!-- โล่กันความร้อนใต้ฐานยาน (Heat Shield) -->
+                                <path id="ext-heatshield" d="M96,198 Q180,232 264,198 L256,214 Q180,242 104,214 Z"
+                                      fill="#1e293b" stroke="#0f172a" stroke-width="2.5" />
+                            </svg>
+                        </div>
+                    </div>
+
+                    <!-- จุดกดสำรวจบนกล้องภายนอก -->
+                    <button onclick="focusTopic('plasma')" class="btn-press absolute bottom-3 right-3 z-20 px-2.5 py-1 rounded-full bg-orange-500/90 hover:bg-orange-400 text-white text-[10px] sm:text-xs font-bold shadow-lg flex items-center gap-1">
+                        <span>🔥</span> <span>โล่กันความร้อน & พลาสมา</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- แถบเลือก 5 สถานการณ์ภารกิจด้านล่างเวทีภาพ (5 Scenario Buttons) -->
+            <div class="relative z-20 px-2.5 py-2 bg-slate-950/90 border-t border-white/10 grid grid-cols-5 gap-1.5">
+                <button onclick="setStage(0)" id="st-btn-0" class="btn-press py-1.5 px-1 rounded-xl text-[10px] sm:text-xs font-bold bg-sky-600 text-white border border-sky-400 truncate">
+                    1. วงโคจร
+                </button>
+                <button onclick="setStage(1)" id="st-btn-1" class="btn-press py-1.5 px-1 rounded-xl text-[10px] sm:text-xs font-bold bg-slate-800/90 text-slate-300 border border-slate-700 hover:bg-slate-700 truncate">
+                    2. เสียดสีอากาศ
+                </button>
+                <button onclick="setStage(2)" id="st-btn-2" class="btn-press py-1.5 px-1 rounded-xl text-[10px] sm:text-xs font-bold bg-slate-800/90 text-slate-300 border border-slate-700 hover:bg-slate-700 truncate">
+                    3. ฝ่าพลาสมา
+                </button>
+                <button onclick="setStage(3)" id="st-btn-3" class="btn-press py-1.5 px-1 rounded-xl text-[10px] sm:text-xs font-bold bg-slate-800/90 text-slate-300 border border-slate-700 hover:bg-slate-700 truncate">
+                    4. กางร่มชูชีพ
+                </button>
+                <button onclick="setStage(4)" id="st-btn-4" class="btn-press py-1.5 px-1 rounded-xl text-[10px] sm:text-xs font-bold bg-slate-800/90 text-slate-300 border border-slate-700 hover:bg-slate-700 truncate">
+                    5. ลงทะเล
+                </button>
+            </div>
+        </section>
+
+        <!-- ฝั่งขวา (4 คอลัมน์): แผงวัดชีพจรนักบิน + คำบรรยายวิทยาศาสตร์กระชับในหน้าจอเดียว -->
+        <aside class="lg:col-span-4 flex flex-col gap-2.5 min-h-0 overflow-hidden">
+
+            <!-- การ์ดที่ 1: จอตรวจวัดสัญญาณชีพและคลื่นหัวใจนักบิน (Biometric Heart Monitor) -->
+            <div class="hud-panel rounded-2xl p-3 shrink-0">
+                <div class="flex items-center justify-between mb-1.5">
+                    <div class="flex items-center gap-2">
+                        <span id="heart-icon" class="text-lg inline-block">❤️</span>
+                        <div>
+                            <h2 class="text-xs sm:text-sm font-bold text-white leading-tight">ชีพจรนักบินอวกาศ (Biometrics)</h2>
+                            <p id="heart-status" class="text-[10px] sm:text-xs text-emerald-400 font-medium">สภาวะไร้น้ำหนัก — หัวใจเต้นปกติ</p>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <span id="bpm-number" class="text-xl sm:text-2xl font-extrabold text-rose-400">72</span>
+                        <span class="text-[10px] text-slate-400 font-bold block -mt-1">BPM</span>
+                    </div>
+                </div>
+                <!-- กราฟคลื่นหัวใจ ECG แบบเรียลไทม์ -->
+                <div class="w-full h-11 rounded-xl bg-slate-950/90 border border-rose-500/30 overflow-hidden">
+                    <canvas id="ecg-canvas" class="w-full h-full block"></canvas>
+                </div>
+            </div>
+
+            <!-- การ์ดที่ 2: คำบรรยายสถานการณ์และเจาะลึกความรู้ (รวมครบในกรอบเดียวไม่ต้องเลื่อนลง) -->
+            <div class="hud-panel rounded-2xl p-3.5 flex-1 flex flex-col justify-between min-h-0 overflow-hidden">
+                <div class="overflow-y-auto pr-1 space-y-2">
+                    <div class="flex items-center justify-between gap-2">
+                        <span id="info-tag" class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-sky-500/20 text-sky-300 border border-sky-400/30">
+                            สถานการณ์ปัจจุบัน
+                        </span>
+                        <button onclick="speakCurrentText()" class="text-[11px] font-semibold text-sky-300 hover:text-white flex items-center gap-1">
+                            <span>🔊</span> <span>ฟังเสียงอ่าน</span>
+                        </button>
+                    </div>
+
+                    <h3 id="info-title" class="text-sm sm:text-base font-bold text-white leading-snug">
+                        1. อยู่ในวงโคจรรอบโลก (ความสูง 400 กม.)
+                    </h3>
+
+                    <p id="info-desc" class="text-xs sm:text-[13px] text-slate-200 leading-relaxed">
+                        มองออกไปนอกกระจกห้องนักบินจะเห็นขอบโลกโค้งสีฟ้าสดใสตัดกับอวกาศสีดำ นักบินอยู่ในสภาพไร้น้ำหนัก ตัวลอยเบา หัวใจเต้นช้าสบาย ๆ ประมาณ 72 ครั้งต่อนาที
+                    </p>
+
+                    <!-- กล่องสรุปประเด็นสำคัญ / หน้าที่ชุดนักบิน -->
+                    <div class="p-2.5 rounded-xl bg-slate-900/90 border border-slate-700/80 space-y-1">
+                        <div class="text-[11px] font-bold text-amber-300 flex items-center gap-1">
+                            <span>💡</span> <span id="info-highlight-title">สิ่งที่นักบินรู้สึกและหน้าที่ของชุดอวกาศ:</span>
+                        </div>
+                        <p id="info-highlight-text" class="text-[11px] sm:text-xs text-slate-300 leading-relaxed">
+                            ชุดปรับความดันช่วยรักษาออกซิเจนและอุณหภูมิให้ร่างกายนักบินปลอดภัยแม้ภายนอกจะเป็นสุญญากาศเย็นจัด -120 °C
+                        </p>
+                    </div>
+                </div>
+
+                <!-- ปุ่มเจาะลึกหัวข้อสำคัญ 3 หัวข้อ + ปุ่มจำลองภารกิจอัตโนมัติ -->
+                <div class="pt-2 border-t border-white/10 space-y-1.5 shrink-0">
+                    <div class="grid grid-cols-3 gap-1.5">
+                        <button onclick="focusTopic('plasma')" class="btn-press py-1.5 px-1.5 rounded-lg bg-orange-500/20 hover:bg-orange-500/35 border border-orange-400/40 text-[10px] sm:text-[11px] font-bold text-orange-200 truncate">
+                            🔥 พลาสมา & วิทยุ
+                        </button>
+                        <button onclick="focusTopic('gforce')" class="btn-press py-1.5 px-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/35 border border-amber-400/40 text-[10px] sm:text-[11px] font-bold text-amber-200 truncate">
+                            ⚡ แรง G กดทับ
+                        </button>
+                        <button onclick="focusTopic('suit')" class="btn-press py-1.5 px-1.5 rounded-lg bg-cyan-500/20 hover:bg-cyan-500/35 border border-cyan-400/40 text-[10px] sm:text-[11px] font-bold text-cyan-200 truncate">
+                            👨‍🚀 ชุดนักบินอวกาศ
+                        </button>
+                    </div>
+
+                    <div class="flex items-center gap-1.5">
+                        <button id="btn-auto" onclick="toggleAutoMission()" class="btn-press flex-1 py-2 px-3 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-600 hover:from-sky-400 hover:to-indigo-500 text-white text-xs font-bold shadow-lg flex items-center justify-center gap-1.5">
+                            <span id="auto-icon">▶️</span>
+                            <span id="auto-text">จำลองภารกิจกลับโลกอัตโนมัติ</span>
+                        </button>
+                        <button onclick="nextStage()" class="btn-press py-2 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600 text-xs font-bold">
+                            ถัดไป ⏭️
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </aside>
+    </main>
+</div>
+
+<script>
+    // ข้อมูลทั้ง 5 สถานการณ์ (แบ่งระดับภาษา ป.3-ป.5 และ ม.1-ม.3)
+    const STAGES = [
+        {
+            badge: "ด่านที่ 1/5: วงโคจรอวกาศ",
+            alt: "400 กม.",
+            speed: "28,000 กม./ชม.",
+            temp: "-120 °C",
+            g: "0 G",
+            comms: "📡 สัญญาณวิทยุปกติ",
+            commsClass: "bg-emerald-500/20 text-emerald-300 border-emerald-400/40",
+            bpm: 72,
+            heartStatus: "สภาวะไร้น้ำหนัก — หัวใจเต้นช้าสบาย",
+            shake: "none",
+            plasma: false,
+            chute: false,
+            elem: {
+                title: "1. อยู่ในวงโคจรรอบโลก (ความสูง 400 กม.)",
+                desc: "มองผ่านกระจกห้องนักบินจะเห็นขอบโลกโค้งสีฟ้าสดใสตัดกับอวกาศมืดสนิท นักบินกำลังลอยตัวไร้น้ำหนัก เตรียมจุดเครื่องยนต์เบรกเพื่อมุ่งหน้ากลับสู่โลก",
+                hiTitle: "สิ่งที่นักบินรู้สึก:",
+                hiText: "รู้สึกตัวเบาสบายเหมือนลอยอยู่ในน้ำ หัวใจเต้นปกติ 72 ครั้ง/นาที ชุดนักบินช่วยรักษาความดันและออกซิเจนให้หายใจได้"
+            },
+            mid: {
+                title: "1. วงโคจรระดับต่ำของโลก (LEO — ความสูง 400 กม.)",
+                desc: "ยานโคจรรอบโลกด้วยความเร็ว 28,000 กม./ชม. ในสภาพสุญญากาศ นักบินจุดจรวดขับดันสวนทาง (Deorbit Burn) เพื่อลดความเร็วและเริ่มลดระดับเข้าสู่ชั้นบรรยากาศ",
+                hiTitle: "สรีรวิทยาและระบบยังชีพ:",
+                hiText: "สภาวะไร้น้ำหนักทำให้ของเหลวในร่างกายไหลขึ้นสู่ส่วนบนของลำตัว อัตราการเต้นหัวใจอยู่ที่ ~72 BPM ชุดปรับความดันรักษาบรรยากาศภายในให้คงที่"
+            }
+        },
+        {
+            badge: "ด่านที่ 2/5: เสียดสีชั้นบรรยากาศ",
+            alt: "120 กม.",
+            speed: "26,500 กม./ชม.",
+            temp: "650 °C",
+            g: "1.8 G",
+            comms: "📡 สัญญาณเริ่มมีคลื่นแทรก",
+            commsClass: "bg-amber-500/20 text-amber-300 border-amber-400/40",
+            bpm: 112,
+            heartStatus: "เริ่มตื่นเต้น — หัวใจเต้นเร็วขึ้น (112 BPM)",
+            shake: "light",
+            plasma: true,
+            chute: false,
+            elem: {
+                title: "2. แตะขอบชั้นบรรยากาศโลก (ความสูง 120 กม.)",
+                desc: "ยานเริ่มชนกับอากาศที่หนาขึ้นเรื่อย ๆ เกิดแรงเสียดทานจนมีประกายไฟสีส้มม่วงวิ่งผ่านกระจกห้องนักบิน ตัวของนักบินเริ่มหนักขึ้นและยานเริ่มสั่นเบา ๆ",
+                hiTitle: "ทำไมหัวใจนักบินถึงเต้นเร็วขึ้น?",
+                hiText: "ร่างกายหลั่งอะดรีนาลีนเพราะความตื่นเต้นและแรงดึงดูดเริ่มกลับมา หัวใจเต้นเร็วขึ้นเป็น 112 ครั้ง/นาที เพื่อสูบฉีดเลือดไปเลี้ยงสมอง"
+            },
+            mid: {
+                title: "2. เข้าสู่ชั้นบรรยากาศตอนบน (Entry Interface — 120 กม.)",
+                desc: "โมเลกุลอากาศเริ่มอัดตัวหน้าฐานยานอย่างรุนแรง เปลี่ยนพลังงานจลน์เป็นพลังงานความร้อน เกิดประกายไฟเสียดสีนอกหน้าต่างและแรงหน่วง (Deceleration) เริ่มเพิ่มขึ้น",
+                hiTitle: "การตอบสนองของร่างกายและชุดอวกาศ:",
+                hiText: "แรง G เพิ่มเป็น 1.8 เท่าของน้ำหนักตัว ระบบประสาทซิมพาเทติกกระตุ้นให้อัตราการเต้นหัวใจพุ่งสู่ 112 BPM ชุดนักบินช่วยรัดกระชับป้องกันเลือดคั่งที่ขา"
+            }
+        },
+        {
+            badge: "ด่านที่ 3/5: ฝ่าเปลวไฟพลาสมา",
+            alt: "65 กม.",
+            speed: "18,000 กม./ชม.",
+            temp: "1,650 °C",
+            g: "4.5 G",
+            comms: "⚠️ สัญญาณวิทยุขาดหาย (Blackout)",
+            commsClass: "bg-rose-500/30 text-rose-200 border-rose-400/60",
+            bpm: 158,
+            heartStatus: "ตื่นเต้นสูงสุด & แรง G สูง! (158 BPM)",
+            shake: "heavy",
+            plasma: true,
+            chute: false,
+            elem: {
+                title: "3. ฝ่าเปลวพลาสมาความร้อนสูง (ความสูง 65 กม.)",
+                desc: "นอกหน้าต่างกลายเป็นทะเลเพลิงสีส้มแดงสว่างจ้า! ยานสั่นสะเทือนอย่างแรง และสัญญาณวิทยุติดต่อโลกขาดหายชั่วคราว นักบินรู้สึกตัวหนักเหมือนมีช้างมานั่งทับบนหน้าอก",
+                hiTitle: "รอดจากความร้อน 1,650 °C ได้อย่างไร?",
+                hiText: "ใต้ท้องยานมี 'โล่กันความร้อน' คอยรับไฟแทน ส่วนหัวใจนักบินเต้นรัวถึง 158 ครั้ง/นาที เพื่อสู้กับแรง G ที่กดทับถึง 4.5 เท่าของน้ำหนักตัว"
+            },
+            mid: {
+                title: "3. ช่วงความร้อนพลาสมาสูงสุด (Peak Heating & Radio Blackout)",
+                desc: "อากาศถูกอัดจนแตกตัวเป็น 'พลาสมา' อุณหภูมิสูง 1,650 °C ห่อหุ้มยาน พลาสมาปิดกั้นคลื่นวิทยุทำให้ขาดการติดต่อกับศูนย์ควบคุมชั่วคราว และเกิดแรงหน่วงสูงสุด 4.5 G",
+                hiTitle: "การป้องกันและสรีรวิทยาขั้นวิกฤต:",
+                hiText: "โล่กันความร้อนแบบระเหิด (Ablative Heat Shield) ดูดซับและพาความร้อนออกไป หัวใจเต้น 158 BPM เพื่อรักษาความดันเลือดไปเลี้ยงสมองภายใต้แรงกด 4.5 G"
+            }
+        },
+        {
+            badge: "ด่านที่ 4/5: กางร่มชูชีพชะลอความเร็ว",
+            alt: "10 กม.",
+            speed: "280 กม./ชม.",
+            temp: "15 °C",
+            g: "1.4 G",
+            comms: "📡 ติดต่อศูนย์ควบคุมสำเร็จ!",
+            commsClass: "bg-emerald-500/20 text-emerald-300 border-emerald-400/40",
+            bpm: 104,
+            heartStatus: "โล่งใจ — ชีพจรค่อย ๆ ลดลง (104 BPM)",
+            shake: "light",
+            plasma: false,
+            chute: true,
+            elem: {
+                title: "4. กางร่มชูชีพเหนือปุยเมฆ (ความสูง 10 กม.)",
+                desc: "เปลวไฟพลาสมาหายไปแล้ว! ท้องฟ้าด้านนอกเปลี่ยนเป็นสีฟ้าสดใสและก้อนเมฆสีขาว ร่มชูชีพขนาดยักษ์กางออกดึงยานให้ช้าลง สัญญาณวิทยุกลับมาคุยกับโลกได้อีกครั้ง",
+                hiTitle: "ความรู้สึกเมื่อร่มชูชีพกาง:",
+                hiText: "ยานกระตุกเบา ๆ ตอนร่มกางออก ความร้อนลดลงเหลือ 15 °C นักบินโล่งใจมาก หัวใจค่อย ๆ เต้นช้าลงเหลือ 104 ครั้ง/นาที"
+            },
+            mid: {
+                title: "4. กางร่มชูชีพในชั้นโทรโพสเฟียร์ (Parachute Deployment — 10 กม.)",
+                desc: "เมื่อความเร็วลดลงต่ำกว่าเสียง ร่มชูชีพนำร่องและร่มหลักกางออกเพื่อเพิ่มแรงต้านอากาศ ลดความเร็วจากหลายร้อย กม./ชม. เหลือเพียง ~25 กม./ชม. ก่อนแตะพื้น",
+                hiTitle: "การปรับตัวของระบบไหลเวียนเลือด:",
+                hiText: "แรง G ลดลงสู่ระดับใกล้เคียงแรงโน้มถ่วงปกติของโลก อัตราการเต้นหัวใจลดลงเหลือ 104 BPM ระบบปรับอากาศในชุดนักบินเริ่มถ่ายเทความร้อนส่วนเกิน"
+            }
+        },
+        {
+            badge: "ด่านที่ 5/5: ลงจอดในมหาสมุทร",
+            alt: "0 กม. (ผิวน้ำ)",
+            speed: "0 กม./ชม.",
+            temp: "28 °C",
+            g: "1.0 G",
+            comms: "🚢 ทีมกู้ภัยเข้าถึงแคปซูลแล้ว",
+            commsClass: "bg-sky-500/25 text-sky-200 border-sky-400/50",
+            bpm: 84,
+            heartStatus: "ภารกิจสำเร็จ — ปรับตัวกับแรงโน้มถ่วงโลก",
+            shake: "none",
+            plasma: false,
+            chute: true,
+            elem: {
+                title: "5. ลงจอดกลางมหาสมุทรอย่างปลอดภัย (Splashdown!)",
+                desc: "ตูม! แคปซูลลอยอยู่บนคลื่นน้ำทะเลสีครามอย่างปลอดภัย มองเห็นท้องฟ้าและผืนน้ำกว้างใหญ่ นักบินทำภารกิจกลับสู่โลกสำเร็จและรอทีมกู้ภัยมารับ",
+                hiTitle: "ทำไมนักบินต้องนั่งนิ่ง ๆ หลังลงจอด?",
+                hiText: "เพราะอยู่บนอวกาศที่ไร้น้ำหนักมานาน พอกลับมาเจอแรงดึงดูดโลก 1 G จะรู้สึกตัวหนักและเวียนหัว ชุดนักบินมีสีส้มสดใสและไฟสัญญาณช่วยให้ทีมกู้ภัยมองเห็นได้ง่าย"
+            },
+            mid: {
+                title: "5. สัมผัสผิวน้ำและปฏิบัติการกู้ภัย (Ocean Splashdown — 1.0 G)",
+                desc: "แคปซูลแตะผิวมหาสมุทรและปลดร่มชูชีพอัตโนมัติ นักบินกลับมาอยู่ภายใต้แรงโน้มถ่วง 1.0 G ของโลกอย่างสมบูรณ์ และส่งสัญญาณพิกัดให้เรือทีมกู้ภัยเข้าช่วยเหลือ",
+                hiTitle: "การฟื้นฟูหลังพ้นสภาวะไร้น้ำหนัก:",
+                hiText: "ระบบทรงตัวในหูชั้นในและความดันโลหิตต้องใช้เวลาปรับตัวกลับสู่แรงโน้มถ่วง 1 G ชุดนักบินมีระบบลอยตัวและแถบสะท้อนแสงช่วยในการค้นหากลางทะเล"
+            }
+        }
+    ];
+
+    // หัวข้อเจาะลึกพิเศษ 3 ปุ่ม
+    const TOPICS = {
+        plasma: {
+            tag: "เจาะลึก: ความร้อน & สัญญาณวิทยุ",
+            elem: {
+                title: "ทำไมยานถึงร้อนจนไฟลุกและวิทยุขาดหาย?",
+                desc: "ยานพุ่งลงมาเร็วกว่าเครื่องบินถึง 20 เท่า เมื่อชนกับอากาศจึงเกิดการอัดตัวและเสียดสีจนร้อนถึง 1,650 °C กลายเป็นก้อนไฟพลาสมาห่อหุ้มรอบยาน",
+                hiTitle: "หน้าที่ของโล่กันความร้อน (Heat Shield):",
+                hiText: "แผ่นเกราะใต้ท้องยานจะค่อย ๆ ไหม้และระเหยพาความร้อนออกไป ทำให้นักบินข้างในเย็นสบาย และเมื่อพ้นช่วงพลาสมา วิทยุจะกลับมาพูดคุยได้ตามปกติ"
+            },
+            mid: {
+                title: "ฟิสิกส์ของพลาสมาและการขาดหายของสัญญาณ (Blackout)",
+                desc: "การอัดตัวของอากาศด้วยความเร็วเหนือเสียงระดับ Hypersonic ทำให้อากาศแตกตัวเป็นไอออน (Plasma) ซึ่งสะท้อนและดูดกลืนคลื่นวิทยุทุกความถี่",
+                hiTitle: "กลไกโล่กันความร้อนแบบระเหิด (Ablative Shield):",
+                hiText: "วัสดุคอมโพสิตใต้ฐานยานจะเกิดปฏิกิริยาไพโรไลซิสและระเหิดตัวเพื่อดึงพลังงานความร้อนออกจากตัวถัง ปกป้องห้องโดยสารให้มีอุณหภูมิคงที่ ~22 °C"
+            }
+        },
+        gforce: {
+            tag: "เจาะลึก: แรง G และหัวใจนักบิน",
+            elem: {
+                title: "แรง G คืออะไร และทำไมหัวใจนักบินถึงเต้นรัว?",
+                desc: "ตอนยานเบรกกลางอากาศอย่างรวดเร็ว นักบินจะถูกดันติดเบาะเหมือนตัวหนักขึ้น 4–5 เท่า (4.5 G) หัวใจจึงต้องเต้นเร็วขึ้นมากเพื่อส่งเลือดขึ้นไปเลี้ยงสมองไม่ให้หน้ามืด",
+                hiTitle: "ท่านั่งและสายรัดพิเศษ:",
+                hiText: "นักบินจะนอนหงายงอเข่าบนเบาะที่หล่อพอดีตัว และรัดเข็มขัด 5 จุด เพื่อกระจายแรงกดทับให้สม่ำเสมอทั่วแผ่นหลัง"
+            },
+            mid: {
+                title: "ผลของแรงหน่วง (G-Force) ต่อระบบไหลเวียนโลหิต",
+                desc: "แรงหน่วง 4.5 Gx (ทิศทางจากหน้าอกไปหลัง) เพิ่มภาระให้หัวใจต้องสูบฉีดเลือดต้านแรงเฉื่อย ทำให้ชีพจรพุ่งสูงถึง 150–160 BPM",
+                hiTitle: "การออกแบบทางวิศวกรรมชีวการแพทย์:",
+                hiText: "การจัดวางเบาะแบบกึ่งนอน (Recumbent Seat) ช่วยลดระยะห่างแนวดิ่งระหว่างหัวใจกับสมอง ป้องกันภาวะเลือดตกค้างที่ส่วนล่าง (G-LOC)"
+            }
+        },
+        suit: {
+            tag: "เจาะลึก: ชุดนักบินอวกาศ IVA/EVA",
+            elem: {
+                title: "ชุดนักบินอวกาศช่วยชีวิตตอนกลับโลกอย่างไร?",
+                desc: "ชุดนักบินทำหน้าที่เหมือนยานอวกาศส่วนตัว คอยจ่ายออกซิเจน ปรับความดันอากาศไม่ให้ตัวพอง ปรับอุณหภูมิไม่ให้ร้อนหรือหนาวเกินไป และมีไมโครโฟนในหมวก",
+                hiTitle: "อุปกรณ์สำคัญบนชุดนักบิน:",
+                hiText: "1) หมวกกระจกใสกันกระแทก 2) ถุงลมบีบขาช่วยดันเลือดขึ้นสมองตอนเจอแรง G 3) สีส้มสดใสและไฟฉุกเฉินสำหรับทีมกู้ภัยกลางทะเล"
+            },
+            mid: {
+                title: "โครงสร้างและระบบยังชีพของชุดนักบินอวกาศ",
+                desc: "ชุดสำหรับขึ้น-ลงยาน (IVA Suit) ประกอบด้วยชั้นเก็บกักความดัน (Pressure Bladder) ชั้นเส้นใยเคฟลาร์ทนไฟ และระบบระบายความร้อนด้วยน้ำ/อากาศ",
+                hiTitle: "ระบบป้องกันเฉพาะทาง:",
+                hiText: "ติดตั้งชุดกางเกงต้านแรงจี (Anti-G Garment) ที่พองตัวบีบช่วงล่างอัตโนมัติ ช่วยพยุงความดันโลหิตระหว่างที่ยานลดระดับเข้าสู่ชั้นบรรยากาศ"
+            }
+        }
+    };
+
+    // ตัวแปรสถานะหลัก
+    let currentStage = 0;
+    let currentGrade = 'elem';
+    let currentLayout = 'split';
+    let xrayOn = false;
+    let audioOn = true;
+    let ttsOn = false;
+    let autoTimer = null;
+    let currentBPM = 72;
+
+    // Web Audio API สำหรับสังเคราะห์เสียงหัวใจเต้นและเสียงเอฟเฟกต์
+    let audioCtx = null;
+    let heartbeatTimer = null;
+
+    function initAudio() {
+        if (!audioCtx) {
+            const AudioContext = window.AudioContext || window.webkitAudioContext;
+            audioCtx = new AudioContext();
+        }
+        if (audioCtx.state === 'suspended') {
+            audioCtx.resume();
+        }
+    }
+
+    // สังเคราะห์เสียงหัวใจเต้น "ตุบ-ตับ" (Lub-Dub) สมจริงตามจังหวะ BPM
+    function playHeartbeatSound() {
+        if (!audioOn) return;
+        initAudio();
+        const now = audioCtx.currentTime;
+
+        // เสียงจังหวะที่ 1 (Lub - ทุ้มต่ำ)
+        const osc1 = audioCtx.createOscillator();
+        const gain1 = audioCtx.createGain();
+        osc1.type = 'sine';
+        osc1.frequency.setValueAtTime(68, now);
+        osc1.frequency.exponentialRampToValueAtTime(36, now + 0.14);
+        gain1.gain.setValueAtTime(0.001, now);
+        gain1.gain.linearRampToValueAtTime(0.38, now + 0.02);
+        gain1.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+        osc1.connect(gain1);
+        gain1.connect(audioCtx.destination);
+        osc1.start(now);
+        osc1.stop(now + 0.17);
+
+        // เสียงจังหวะที่ 2 (Dub - ตามมาติด ๆ)
+        const osc2 = audioCtx.createOscillator();
+        const gain2 = audioCtx.createGain();
+        osc2.type = 'sine';
+        osc2.frequency.setValueAtTime(82, now + 0.18);
+        osc2.frequency.exponentialRampToValueAtTime(42, now + 0.30);
+        gain2.gain.setValueAtTime(0.001, now + 0.18);
+        gain2.gain.linearRampToValueAtTime(0.28, now + 0.20);
+        gain2.gain.exponentialRampToValueAtTime(0.001, now + 0.32);
+        osc2.connect(gain2);
+        gain2.connect(audioCtx.destination);
+        osc2.start(now + 0.18);
+        osc2.stop(now + 0.33);
+
+        // ขยับไอคอนหัวใจตามจังหวะเต้น
+        const heartIcon = document.getElementById('heart-icon');
+        if (heartIcon) {
+            heartIcon.style.transform = 'scale(1.32)';
+            setTimeout(() => { heartIcon.style.transform = 'scale(1)'; }, 180);
+        }
+    }
+
+    function startHeartbeatLoop() {
+        if (heartbeatTimer) clearInterval(heartbeatTimer);
+        const intervalMs = Math.round(60000 / currentBPM);
+        const beatSec = (60 / currentBPM).toFixed(2) + 's';
+        const vignette = document.getElementById('pov-vignette');
+        if (vignette) vignette.style.setProperty('--beat-duration', beatSec);
+
+        heartbeatTimer = setInterval(() => {
+            playHeartbeatSound();
+        }, intervalMs);
+    }
+
+    // เสียงคลิกเบา ๆ ตอนกดปุ่ม
+    function playClickTone(freq = 520) {
+        if (!audioOn) return;
+        initAudio();
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(freq, now);
+        gain.gain.setValueAtTime(0.08, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 0.09);
+    }
+
+    // อัปเดตด่านสถานการณ์ทั้งหมด
+    function setStage(idx) {
+        currentStage = idx;
+        const st = STAGES[idx];
+        currentBPM = st.bpm;
+
+        // อัปเดตปุ่มเลือกด่านด้านล่าง
+        for (let i = 0; i < 5; i++) {
+            const btn = document.getElementById('st-btn-' + i);
+            if (i === idx) {
+                btn.className = "btn-press py-1.5 px-1 rounded-xl text-[10px] sm:text-xs font-bold bg-sky-600 text-white border border-sky-300 shadow truncate";
+            } else {
+                btn.className = "btn-press py-1.5 px-1 rounded-xl text-[10px] sm:text-xs font-bold bg-slate-800/90 text-slate-300 border border-slate-700 hover:bg-slate-700 truncate";
+            }
+        }
+
+        // อัปเดตมาตรวัด HUD
+        document.getElementById('stage-badge').textContent = st.badge;
+        document.getElementById('hud-alt').textContent = st.alt;
+        document.getElementById('hud-speed').textContent = st.speed;
+        document.getElementById('hud-temp').textContent = st.temp;
+        document.getElementById('hud-g').textContent = st.g;
+
+        const commsEl = document.getElementById('hud-comms');
+        commsEl.textContent = st.comms;
+        commsEl.className = `px-2 py-0.5 rounded-full text-[10px] font-bold border ${st.commsClass}`;
+
+        // อัปเดตชีพจรและจังหวะเสียงหัวใจเต้น
+        document.getElementById('bpm-number').textContent = st.bpm;
+        document.getElementById('heart-status').textContent = st.heartStatus;
+        startHeartbeatLoop();
+
+        // เอฟเฟกต์สั่นสะเทือนของห้องนักบินและแคปซูล
+        const povPane = document.getElementById('pane-pov');
+        const extBox = document.getElementById('ext-capsule-box');
+        povPane.classList.remove('shake-light', 'shake-heavy');
+        extBox.classList.remove('shake-light', 'shake-heavy');
+        if (st.shake === 'light') {
+            povPane.classList.add('shake-light');
+            extBox.classList.add('shake-light');
+        } else if (st.shake === 'heavy') {
+            povPane.classList.add('shake-heavy');
+            extBox.classList.add('shake-heavy');
+        }
+
+        // แสดง/ซ่อน พลาสมา และ ร่มชูชีพ บนกล้องภายนอก
+        document.getElementById('ext-plasma-fx').classList.toggle('hidden', !st.plasma);
+        document.getElementById('ext-chute').classList.toggle('hidden', !st.chute);
+
+        // อัปเดตคำบรรยายตามระดับชั้น
+        renderStageText();
+        playClickTone(440 + idx * 70);
+    }
+
+    function renderStageText() {
+        const st = STAGES[currentStage];
+        const content = st[currentGrade];
+        document.getElementById('info-tag').textContent = st.badge;
+        document.getElementById('info-title').textContent = content.title;
+        document.getElementById('info-desc').textContent = content.desc;
+        document.getElementById('info-highlight-title').textContent = content.hiTitle;
+        document.getElementById('info-highlight-text').textContent = content.hiText;
+
+        if (ttsOn) speakCurrentText();
+    }
+
+    // กดดูหัวข้อเจาะลึกพิเศษ
+    function focusTopic(topicKey) {
+        const tp = TOPICS[topicKey];
+        if (!tp) return;
+        const content = tp[currentGrade];
+        document.getElementById('info-tag').textContent = tp.tag;
+        document.getElementById('info-title').textContent = content.title;
+        document.getElementById('info-desc').textContent = content.desc;
+        document.getElementById('info-highlight-title').textContent = content.hiTitle;
+        document.getElementById('info-highlight-text').textContent = content.hiText;
+        playClickTone(660);
+        if (ttsOn) speakCurrentText();
+    }
+
+    // สลับรูปแบบมุมมอง (แบ่งครึ่ง / POV เต็มจอ / ภายนอกเต็มจอ)
+    function setLayout(mode) {
+        currentLayout = mode;
+        const grid = document.getElementById('split-grid');
+        const pov = document.getElementById('pane-pov');
+        const ext = document.getElementById('pane-ext');
+
+        ['split', 'pov', 'ext'].forEach(m => {
+            const btn = document.getElementById('layout-' + m);
+            btn.className = (m === mode)
+                ? "px-2 py-1 rounded-md bg-sky-600 text-white shadow"
+                : "px-2 py-1 rounded-md text-slate-300 hover:text-white";
+        });
+
+        if (mode === 'split') {
+            grid.className = "relative flex-1 grid grid-cols-1 md:grid-cols-2 min-h-0 overflow-hidden";
+            pov.classList.remove('hidden');
+            ext.classList.remove('hidden');
+        } else if (mode === 'pov') {
+            grid.className = "relative flex-1 grid grid-cols-1 min-h-0 overflow-hidden";
+            pov.classList.remove('hidden');
+            ext.classList.add('hidden');
+        } else {
+            grid.className = "relative flex-1 grid grid-cols-1 min-h-0 overflow-hidden";
+            pov.classList.add('hidden');
+            ext.classList.remove('hidden');
+        }
+        playClickTone(580);
+    }
+
+    // สลับระดับภาษา ป.3-ป.5 / ม.1-ม.3
+    function setGrade(grade) {
+        currentGrade = grade;
+        document.getElementById('grade-elem').className = grade === 'elem'
+            ? "px-2 py-1 rounded-md bg-amber-500 text-slate-950 font-bold"
+            : "px-2 py-1 rounded-md text-slate-300 hover:text-white";
+        document.getElementById('grade-mid').className = grade === 'mid'
+            ? "px-2 py-1 rounded-md bg-amber-500 text-slate-950 font-bold"
+            : "px-2 py-1 rounded-md text-slate-300 hover:text-white";
+        renderStageText();
+        playClickTone(520);
+    }
+
+    // สลับโหมดมองทะลุเห็นนักบินภายในยาน
+    function toggleXray() {
+        xrayOn = !xrayOn;
+        document.getElementById('xray-state').textContent = xrayOn ? "เปิด" : "ปิด";
+        document.getElementById('ext-win-normal').classList.toggle('hidden', xrayOn);
+        document.getElementById('ext-win-xray').classList.toggle('hidden', !xrayOn);
+        playClickTone(720);
+    }
+
+    // เปิด/ปิดเสียงหัวใจและเอฟเฟกต์
+    function toggleAudio() {
+        audioOn = !audioOn;
+        document.getElementById('audio-icon').textContent = audioOn ? "🔊" : "🔇";
+        document.getElementById('audio-label').textContent = audioOn ? "เสียงหัวใจ: เปิด" : "เสียงหัวใจ: ปิด";
+        if (audioOn) {
+            initAudio();
+            playHeartbeatSound();
+        }
+    }
+
+    // เปิด/ปิดเสียงบรรยายภาษาไทย (Web Speech API)
+    function toggleTTS() {
+        ttsOn = !ttsOn;
+        document.getElementById('tts-icon').textContent = ttsOn ? "🗣️" : "🔕";
+        document.getElementById('tts-label').textContent = ttsOn ? "บรรยาย: เปิด" : "บรรยาย: ปิด";
+        if (ttsOn) {
+            speakCurrentText();
+        } else if ('speechSynthesis' in window) {
+            window.speechSynthesis.cancel();
+        }
+    }
+
+    function speakCurrentText() {
+        if (!('speechSynthesis' in window)) return;
+        window.speechSynthesis.cancel();
+        const title = document.getElementById('info-title').textContent;
+        const desc = document.getElementById('info-desc').textContent;
+        const hi = document.getElementById('info-highlight-text').textContent;
+        const utter = new SpeechSynthesisUtterance(`${title}. ${desc}. ${hi}`);
+        utter.lang = 'th-TH';
+        utter.rate = 1.02;
+        window.speechSynthesis.speak(utter);
+    }
+
+    function nextStage() {
+        setStage((currentStage + 1) % STAGES.length);
+    }
+
+    // โหมดจำลองภารกิจกลับโลกอัตโนมัติทีละด่าน
+    function toggleAutoMission() {
+        const btnText = document.getElementById('auto-text');
+        const btnIcon = document.getElementById('auto-icon');
+        if (autoTimer) {
+            clearInterval(autoTimer);
+            autoTimer = null;
+            btnText.textContent = "จำลองภารกิจกลับโลกอัตโนมัติ";
+            btnIcon.textContent = "▶️";
+        } else {
+            setStage(0);
+            btnText.textContent = "กำลังจำลองภารกิจ... (กดหยุด)";
+            btnIcon.textContent = "⏸️";
+            autoTimer = setInterval(() => {
+                if (currentStage < STAGES.length - 1) {
+                    setStage(currentStage + 1);
+                } else {
+                    clearInterval(autoTimer);
+                    autoTimer = null;
+                    btnText.textContent = "จำลองภารกิจกลับโลกอัตโนมัติ";
+                    btnIcon.textContent = "▶️";
+                }
+            }, 5500);
+        }
+    }
+
+    // =========================================================================
+    // ระบบวาดฉากพื้นหลัง 5 สถานการณ์แบบเคลื่อนไหว 60fps (ทั้ง POV และ External Cam)
+    // =========================================================================
+    const povCanvas = document.getElementById('pov-bg-canvas');
+    const povCtx = povCanvas.getContext('2d');
+    const extCanvas = document.getElementById('ext-bg-canvas');
+    const extCtx = extCanvas.getContext('2d');
+
+    // สร้างอนุภาคดวงดาวและประกายไฟพลาสมา
+    const stars = Array.from({ length: 75 }, () => ({
+        x: Math.random(),
+        y: Math.random() * 0.65,
+        r: Math.random() * 1.6 + 0.4,
+        twinkle: Math.random() * Math.PI * 2
+    }));
+
+    const sparks = Array.from({ length: 48 }, () => ({
+        x: Math.random(),
+        y: Math.random(),
+        speed: Math.random() * 0.025 + 0.012,
+        len: Math.random() * 32 + 12,
+        hue: Math.random() > 0.35 ? 25 : 45
+    }));
+
+    function drawStageBackground(ctx, w, h, timeSec, isPOV) {
+        ctx.clearRect(0, 0, w, h);
+
+        if (currentStage === 0) {
+            // ด่านที่ 1: วงโคจรอวกาศ — ท้องฟ้าอวกาศมืดสนิท ดวงดาวระยิบระยับ และขอบโลกโค้งสีฟ้าสดใส
+            const spaceGrad = ctx.createLinearGradient(0, 0, 0, h);
+            spaceGrad.addColorStop(0, '#020617');
+            spaceGrad.addColorStop(0.55, '#09152b');
+            spaceGrad.addColorStop(1, '#0284c7');
+            ctx.fillStyle = spaceGrad;
+            ctx.fillRect(0, 0, w, h);
+
+            // ดวงดาว
+            stars.forEach(s => {
+                const alpha = 0.45 + 0.55 * Math.sin(timeSec * 2.5 + s.twinkle);
+                ctx.fillStyle = `rgba(255, 255, 255, ${alpha})`;
+                ctx.beginPath();
+                ctx.arc(s.x * w, s.y * h, s.r, 0, Math.PI * 2);
+                ctx.fill();
+            });
+
+            // ขอบโลกโค้งเรืองแสงสีฟ้า
+            const earthY = isPOV ? h * 1.38 : h * 1.48;
+            const earthR = w * 1.05;
+            const glowGrad = ctx.createRadialGradient(w * 0.5, earthY, earthR * 0.92, w * 0.5, earthY, earthR * 1.07);
+            glowGrad.addColorStop(0, '#38bdf8');
+            glowGrad.addColorStop(0.5, 'rgba(56, 189, 248, 0.45)');
+            glowGrad.addColorStop(1, 'rgba(56, 189, 248, 0)');
+            ctx.fillStyle = glowGrad;
+            ctx.beginPath();
+            ctx.arc(w * 0.5, earthY, earthR * 1.07, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.fillStyle = '#0369a1';
+            ctx.beginPath();
+            ctx.arc(w * 0.5, earthY, earthR, 0, Math.PI * 2);
+            ctx.fill();
+
+            // ปุยเมฆบาง ๆ บนผิวโลก
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.28)';
+            ctx.beginPath();
+            ctx.ellipse(w * 0.35 + Math.sin(timeSec * 0.2) * 12, h * 0.62, w * 0.16, 12, -0.1, 0, Math.PI * 2);
+            ctx.ellipse(w * 0.68 - Math.sin(timeSec * 0.2) * 12, h * 0.65, w * 0.18, 14, 0.1, 0, Math.PI * 2);
+            ctx.fill();
+
+        } else if (currentStage === 1) {
+            // ด่านที่ 2: เริ่มเสียดสีชั้นบรรยากาศ — ฟ้าม่วงอมส้มยามรุ่งอรุณ + เส้นประกายไฟเสียดสีพุ่งผ่าน
+            const skyGrad = ctx.createLinearGradient(0, 0, 0, h);
+            skyGrad.addColorStop(0, '#1e1b4b');
+            skyGrad.addColorStop(0.5, '#7c2d12');
+            skyGrad.addColorStop(1, '#f97316');
+            ctx.fillStyle = skyGrad;
+            ctx.fillRect(0, 0, w, h);
+
+            // เส้นประกายไฟเสียดสีพุ่งเฉียงขึ้น
+            sparks.forEach(sp => {
+                sp.y -= sp.speed;
+                sp.x += sp.speed * 0.35;
+                if (sp.y < -0.1) { sp.y = 1.1; sp.x = Math.random(); }
+                ctx.strokeStyle = `hsla(${sp.hue}, 100%, 65%, 0.78)`;
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.moveTo(sp.x * w, sp.y * h);
+                ctx.lineTo(sp.x * w - sp.len * 0.4, sp.y * h + sp.len);
+                ctx.stroke();
+            });
+
+        } else if (currentStage === 2) {
+            // ด่านที่ 3: ฝ่าเปลวไฟพลาสมาความร้อนสูง — ทะเลเพลิงสีส้ม-ทอง-แดงปั่นป่วนเต็มกระจก!
+            const pulse = 0.88 + 0.12 * Math.sin(timeSec * 18);
+            const plasmaGrad = ctx.createRadialGradient(w * 0.5, h * 0.55, 10, w * 0.5, h * 0.5, w * 0.8);
+            plasmaGrad.addColorStop(0, `rgba(254, 240, 138, ${pulse})`);
+            plasmaGrad.addColorStop(0.45, '#f97316');
+            plasmaGrad.addColorStop(0.85, '#dc2626');
+            plasmaGrad.addColorStop(1, '#450a0a');
+            ctx.fillStyle = plasmaGrad;
+            ctx.fillRect(0, 0, w, h);
+
+            // ริ้วเปลวพลาสมาพุ่งความเร็วสูง
+            sparks.forEach(sp => {
+                sp.y -= sp.speed * 2.2;
+                if (sp.y < -0.15) { sp.y = 1.15; sp.x = Math.random(); }
+                ctx.strokeStyle = `hsla(${sp.hue}, 100%, 75%, 0.9)`;
+                ctx.lineWidth = 3.2;
+                ctx.beginPath();
+                ctx.moveTo(sp.x * w, sp.y * h);
+                ctx.lineTo(sp.x * w, sp.y * h + sp.len * 1.8);
+                ctx.stroke();
+            });
+
+        } else if (currentStage === 3) {
+            // ด่านที่ 4: กางร่มชูชีพเหนือปุยเมฆ — ท้องฟ้าสีฟ้าสดใสและก้อนเมฆสีขาวนุ่มนวล
+            const dayGrad = ctx.createLinearGradient(0, 0, 0, h);
+            dayGrad.addColorStop(0, '#0284c7');
+            dayGrad.addColorStop(0.6, '#38bdf8');
+            dayGrad.addColorStop(1, '#bae6fd');
+            ctx.fillStyle = dayGrad;
+            ctx.fillRect(0, 0, w, h);
+
+            // ปุยเมฆลอยผ่าน
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.88)';
+            for (let i = 0; i < 6; i++) {
+                const cx = ((i * 0.22 + timeSec * 0.02) % 1.2 - 0.1) * w;
+                const cy = h * (0.42 + (i % 3) * 0.14);
+                ctx.beginPath();
+                ctx.arc(cx, cy, 34, 0, Math.PI * 2);
+                ctx.arc(cx + 28, cy - 8, 28, 0, Math.PI * 2);
+                ctx.arc(cx + 54, cy, 32, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+        } else if (currentStage === 4) {
+            // ด่านที่ 5: ลงจอดกลางมหาสมุทร — ท้องฟ้าแจ่มใสและคลื่นน้ำทะเลสีคราม
+            const skyGrad = ctx.createLinearGradient(0, 0, 0, h * 0.58);
+            skyGrad.addColorStop(0, '#0ea5e9');
+            skyGrad.addColorStop(1, '#e0f2fe');
+            ctx.fillStyle = skyGrad;
+            ctx.fillRect(0, 0, w, h * 0.58);
+
+            // ผิวมหาสมุทรสีครามและระลอกคลื่น
+            const seaGrad = ctx.createLinearGradient(0, h * 0.58, 0, h);
+            seaGrad.addColorStop(0, '#0284c7');
+            seaGrad.addColorStop(1, '#1e3a8a');
+            ctx.fillStyle = seaGrad;
+            ctx.fillRect(0, h * 0.58, w, h * 0.42);
+
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.45)';
+            ctx.lineWidth = 2;
+            for (let row = 0; row < 5; row++) {
+                const yBase = h * (0.62 + row * 0.07);
+                ctx.beginPath();
+                for (let x = 0; x <= w; x += 20) {
+                    const yOff = Math.sin(x * 0.03 + timeSec * 2.5 + row) * 4;
+                    if (x === 0) ctx.moveTo(x, yBase + yOff);
+                    else ctx.lineTo(x, yBase + yOff);
+                }
+                ctx.stroke();
+            }
+        }
+    }
+
+    // กราฟคลื่นหัวใจ ECG แบบเรียลไทม์
+    const ecgCanvas = document.getElementById('ecg-canvas');
+    const ecgCtx = ecgCanvas.getContext('2d');
+    let ecgPhase = 0;
+
+    function drawECG(dt) {
+        const w = ecgCanvas.width = ecgCanvas.clientWidth || 300;
+        const h = ecgCanvas.height = ecgCanvas.clientHeight || 44;
+        ecgCtx.clearRect(0, 0, w, h);
+
+        // เส้นตารางกริดบาง ๆ
+        ecgCtx.strokeStyle = 'rgba(244, 63, 94, 0.14)';
+        ecgCtx.lineWidth = 1;
+        for (let x = 0; x < w; x += 18) {
+            ecgCtx.beginPath(); ecgCtx.moveTo(x, 0); ecgCtx.lineTo(x, h); ecgCtx.stroke();
+        }
+
+        const speedFactor = currentBPM / 60;
+        ecgPhase += dt * speedFactor * 2.4;
+
+        ecgCtx.strokeStyle = currentBPM > 130 ? '#fb7185' : '#34d399';
+        ecgCtx.lineWidth = 2.2;
+        ecgCtx.beginPath();
+        const midY = h * 0.56;
+
+        for (let x = 0; x < w; x++) {
+            const p = ((x / 55) + ecgPhase) % 1;
+            let y = midY;
+            if (p > 0.15 && p < 0.22) y -= 4;
+            else if (p >= 0.30 && p < 0.33) y += 5;
+            else if (p >= 0.33 && p < 0.37) y -= (h * 0.42);
+            else if (p >= 0.37 && p < 0.41) y += (h * 0.25);
+            else if (p > 0.52 && p < 0.64) y -= 6;
+
+            if (x === 0) ecgCtx.moveTo(x, y);
+            else ecgCtx.lineTo(x, y);
+        }
+        ecgCtx.stroke();
+    }
+
+    // ลูปแอนิเมชันหลัก
+    let lastTime = performance.now();
+    function animateLoop(now) {
+        const dt = (now - lastTime) / 1000;
+        lastTime = now;
+        const timeSec = now / 1000;
+
+        if (povCanvas.clientWidth > 0 && povCanvas.clientHeight > 0) {
+            povCanvas.width = povCanvas.clientWidth;
+            povCanvas.height = povCanvas.clientHeight;
+            drawStageBackground(povCtx, povCanvas.width, povCanvas.height, timeSec, true);
+        }
+        if (extCanvas.clientWidth > 0 && extCanvas.clientHeight > 0) {
+            extCanvas.width = extCanvas.clientWidth;
+            extCanvas.height = extCanvas.clientHeight;
+            drawStageBackground(extCtx, extCanvas.width, extCanvas.height, timeSec, false);
+        }
+
+        drawECG(dt);
+        requestAnimationFrame(animateLoop);
+    }
+
+    // เริ่มต้นระบบเมื่อโหลดหน้าเว็บเสร็จ
+    window.addEventListener('DOMContentLoaded', () => {
+        setStage(0);
+        requestAnimationFrame(animateLoop);
+        // ปลดล็อกเสียงอัตโนมัติเมื่อผู้ใช้คลิกครั้งแรกบนหน้าจอ
+        document.body.addEventListener('pointerdown', () => {
+            if (audioOn) initAudio();
+        }, { once: true });
+    });
+</script>
+</body>
+</html>
